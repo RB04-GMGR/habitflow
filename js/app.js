@@ -455,8 +455,9 @@ setInterval(() => {
   const log = getDayLog(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
   const anyUnchecked = habits.some(h => !log[h.id] && isPastTime(h.time));
   if (anyUnchecked) renderToday();
+}, 60000);
 
-  function setTheme(name, btn) {
+function setTheme(name, btn) {
   document.documentElement.setAttribute('data-theme', name === 'default' ? '' : name);
   localStorage.setItem('hf_theme', name);
   document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
@@ -471,4 +472,3 @@ function loadTheme() {
 }
 
 loadTheme();
-}, 60000);
